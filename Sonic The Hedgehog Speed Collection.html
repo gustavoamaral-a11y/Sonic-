@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sonic The Hedgehog Speed Collection</title>
+    <style>
+        /* Configurações Globais */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        /* Fundo Azul Retro Mega Drive com Anéis e Sprites 2D */
+        body {
+            background-color: #002244;
+            /* Padrão quadriculado sutil inspirado no céu clássico e na Green Hill */
+            background-image: 
+                linear-gradient(rgba(0, 102, 204, 0.3) 2px, transparent 2px),
+                linear-gradient(90deg, rgba(0, 102, 204, 0.3) 2px, transparent 2px);
+            background-size: 40px 40px;
+            color: #ffffff;
+            padding: 50px 20px;
+            position: relative;
+        }
+
+        /* Camada de Decoração: Sprites 16-bit (Simulados por Emojis Pixelados/Clássicos) */
+        body::before {
+            content: "🟡    🦔    🟡    🦊    🟡    💎    🟡    💪    🟡";
+            position: absolute;
+            top: 15px;
+            left: 0;
+            width: 100%;
+            text-align: center;
+            font-size: 1.2rem;
+            letter-spacing: 100px;
+            opacity: 0.25;
+            pointer-events: none;
+            white-space: nowrap;
+            overflow: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Logotipo Estilo Sonic Frontiers (Sleek, Moderno e Tecnológico) */
+        .header-logo {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .logo-sonic {
+            font-size: 3.5rem;
+            font-weight: 900;
+            color: #ffffff;
+            text-transform: uppercase;
+            letter-spacing: 6px;
+            font-style: italic;
+            text-shadow: 
+                0 0 10px rgba(0, 243, 255, 0.6),
+                0 0 20px rgba(0, 243, 255, 0.4);
+            line-height: 1;
+        }
+
+        .logo-speed-collection {
+            font-size: 1.4rem;
+            color: #00f3ff; /* Ciano Digital da tecnologia de Frontiers */
+            text-transform: uppercase;
+            letter-spacing: 12px;
+            margin-top: 10px;
+            font-weight: 300;
+            display: block;
+        }
+
+        /* Grade da Vitrine */
+        .grade-produtos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        /* Cards Oficiais Jakks Pacific */
+        .card {
+            background-color: #ffffff;
+            border-radius: 12px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            border: 2px solid #00f3ff;
+            box-shadow: 0 8px 20px rgba(0, 243, 255, 0.15);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 25px rgba(0, 243, 255, 0.4);
+        }
+
+        /* Foto do Boneco no topo do Card */
+        .foto-boneco {
+            width: 100%;
+            height: 220px;
+            background-color: #f4f6f9;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #475569;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-align: center;
+            margin-bottom: 15px;
+            padding: 10px;
+        }
+
+        .foto-boneco span {
+            color: #94a3b8;
+            font-size: 0.75rem;
+            margin-top: 5px;
+        }
+
+        /* Informações posicionadas estritamente ABAIXO da imagem */
+        .produto-nome {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 6px;
+        }
+
+        .produto-preco {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: #0066cc;
+            margin-bottom: 15px;
+        }
+
+        /* Descrição do Personagem */
+        .produto-descricao {
+            font-size: 0.85rem;
+            color: #475569;
+            line-height: 1.4;
+            margin-bottom: 20px;
+            border-top: 1px solid #f1f5f9;
+            padding-top: 10px;
+        }
+
+        /* Botão Comprar */
+        .btn-comprar {
+            width: 100%;
+            padding: 12px;
+            background-color: #0f172a;
+            color: #ffffff;
+            border: none;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: background-color 0.2s;
+            margin-top: auto; /* Mantém o botão alinhado na base */
+        }
+
+        .btn-comprar:hover {
+            background-color: #00f3ff;
+            color: #0f172a;
+        }
+        img{
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <!-- Logo baseada em Sonic Frontiers -->
+        <header class="header-logo">
+            <span class="logo-sonic">Sonic The Hedgehog</span>
+            <span class="logo-speed-collection">Speed Collection</span>
+        </header>
+
+        <!-- Vitrine com Personagens e Bonecos Jakks Pacific de 4" -->
+        <div class="grade-produtos">
+            
+            <!-- Card 1: Sonic -->
+            <div class="card">
+                <div class="foto-boneco">
+                    <img src="https://m.magazineluiza.com.br/a-static/420x420/boneco-de-acao-jakks-pacific-sonic-the-hedgehog-sonic-10cm/nocnocestadosunidos/buybox-cpb07kw777jz/ede8b15471c4c89366ae72a5f59d2cee.jpeg" alt="">
+                </div>
+                <h2 class="produto-nome">Boneco Jakks Sonic</h2>
+                <div class="produto-preco">R$ 159,90</div>
+                <p class="produto-descricao">O ouriço mais rápido do mundo! Esta figura oficial captura o herói azul pronto para correr em alta velocidade, acompanhado de um acessório clássico dos jogos.</p>
+                <button class="btn-comprar">Comprar</button>
+            </div>
+
+            <!-- Card 2: Tails -->
+            <div class="card">
+                <div class="foto-boneco">
+                    <img src="https://m.media-amazon.com/images/I/61hqp2XYkoL._AC_UF894,1000_QL80_.jpg" alt="">
+                </div>
+                <h2 class="produto-nome">Boneco Jakks Tails</h2>
+                <div class="produto-preco">R$ 149,90</div>
+                <p class="produto-descricao">Miles "Tails" Prower é a raposa de duas caudas e o melhor amigo de Sonic. Gênio da mecânica, ele usa suas caudas como hélice para voar alto e ajudar a salvar o dia.</p>
+                <button class="btn-comprar">Comprar</button>
+            </div>
+
+            <!-- Card 3: Knuckles -->
+            <div class="card">
+                <div class="foto-boneco">
+                    <img src="https://imgs.casasbahia.com.br/1566861148/1xg.jpg?imwidth=1000" alt="">
+                </div>
+                <h2 class="produto-nome">Boneco Jakks Knuckles</h2>
+                <div class="produto-preco">R$ 154,90</div>
+                <p class="produto-descricao">O poderoso guardião da Esmeralda Mestre. Knuckles, a Équidna, usa sua força bruta e punhos espinhosos para escalar paredes e esmagar qualquer ameaça.</p>
+                <button class="btn-comprar">Comprar</button>
+            </div>
+
+            <!-- Card 4: Shadow -->
+            <div class="card">
+                <div class="foto-boneco">
+                   <img src="https://rihappy.vtexassets.com/arquivos/ids/3045589/image-9ca52eeb1d114d1da8c532e4f6aafde9.jpg?v=637859765551900000" alt="">
+                </div>
+                <h2 class="produto-nome">Boneco Jakks Shadow</h2>
+                <div class="produto-preco">R$ 179,90</div>
+                <p class="produto-descricao">A "Forma de Vida Suprema". Shadow é um ouriço sombrio que rivaliza com Sonic em velocidade e domina os poderes do Controle do Caos usando as esmeraldas.</p>
+                <button class="btn-comprar">Comprar</button>
+            </div>
+
+            <!-- Card 5: Amy Rose -->
+            <div class="card">
+                <div class="foto-boneco">
+                 <img src="https://http2.mlstatic.com/D_NQ_NP_741635-MLB81203623866_122024-O.webp" alt="">
+                </div>
+                <h2 class="produto-nome">Boneco Jakks Amy Rose</h2>
+                <div class="produto-preco">R$ 149,90</div>
+                <p class="produto-descricao">Cheia de energia e atitude, Amy Rose protege seus amigos com seu inseparável Martelo Piko Piko. Ela segue os passos de Sonic com otimismo inabalável.</p>
+                <button class="btn-comprar">Comprar</button>
+            </div>
+
+            <!-- Card 6: Dr. Eggman -->
+            <div class="card">
+                <div class="foto-boneco">
+<img src="https://rihappy.vtexassets.com/arquivos/ids/3045613-800-auto?v=637859765559900000&width=800&height=auto&aspect=true" alt="">
+                </div>
+                <h2 class="produto-nome">Boneco Jakks Dr. Eggman</h2>
+                <div class="produto-preco">R$ 189,90</div>
+                <p class="produto-descricao">O brilhante e maligno cientista com QI de 300. Dr. Eggman planeja escravizar o mundo com seu império de robôs, sempre tentando derrotar Sonic.</p>
+                <button class="btn-comprar">Comprar</button>
+            </div>
+
+        </div>
+    </div>
+
+ </style>
+</head>
+<body>
+
+      <button class="trigger-btn" onclick="abrirConfirmacao('Sonic The Hedgehog', 'R$ 149,90')">Simular Clique de Compra</button>
+
+      <div class="modal-overlay" id="telaConfirmacao">
+        <div class="modal-box">
+            <div class="ring-icon">🪙</div>
+            <h2 class="modal-title">Revisar Pedido</h2>
+            
+            <div class="product-summary">
+                <div class="summary-name" id="nomeBoneco">Nome do Personagem</div>
+                <div class="summary-brand">Jakks Pacific — Oficial 10cm (4")</div>
+                <div class="summary-price" id="precoBoneco">R$ 0,00</div>
+            </div>
+
+            <!-- Botão único solicitado -->
+            <button class="btn-confirm-only" onclick="finalizarPedido()">Confirmar Compra</button>
+        </div>
+    </div>
+
+    <script>
+        const modal = document.getElementById('telaConfirmacao');
+        const campoNome = document.getElementById('nomeBoneco');
+        const campoPreco = document.getElementById('precoBoneco');
+
+        function abrirConfirmacao(nomeDoBoneco, precoDoBoneco) {
+            campoNome.innerText = `Boneco ${nomeDoBoneco}`;
+            campoPreco.innerText = precoDoBoneco;
+            modal.classList.add('active');
+        }
+
+        function finalizarPedido() {
+            modal.classList.remove('active');
+            alert('⚡ GOTTA GO FAST! \nSua compra foi realizada com sucesso! O boneco oficial já está a caminho da sua coleção.');
+        }
+    </script>
+</body>
+</html>
